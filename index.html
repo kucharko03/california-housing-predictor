@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>California Housing Price Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-icon">⌂</span>
+        <div>
+          <h1 class="header-title">California Housing Predictor</h1>
+          <p class="header-sub">Linear Regression · Scikit-learn · MLOps Phase 1</p>
+        </div>
+      </div>
+      <div class="metrics-row" id="metrics-row">
+        <div class="metric-pill"><span class="metric-label">MAE</span><span class="metric-val" id="m-mae">—</span></div>
+        <div class="metric-pill"><span class="metric-label">RMSE</span><span class="metric-val" id="m-rmse">—</span></div>
+        <div class="metric-pill"><span class="metric-label">R²</span><span class="metric-val" id="m-r2">—</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Loading overlay ── -->
+  <div class="loading-overlay" id="loading">
+    <div class="spinner"></div>
+    <p>Loading model…</p>
+  </div>
+
+  <!-- ── Main layout ── -->
+  <main class="main-grid" id="app" style="display:none;">
+
+    <!-- LEFT: Feature sliders -->
+    <section class="panel panel-inputs">
+      <h2 class="panel-title">Feature Inputs</h2>
+      <p class="panel-hint">Adjust the sliders to configure the property parameters.</p>
+      <div id="sliders-container"></div>
+    </section>
+
+    <!-- RIGHT: Output + chart -->
+    <aside class="panel-right">
+
+      <!-- Prediction card -->
+      <div class="panel prediction-card">
+        <p class="pred-label">Predicted Median House Value</p>
+        <div class="pred-value" id="pred-display">$—</div>
+        <div class="pred-range" id="pred-range"></div>
+        <div class="pred-bar-wrap">
+          <div class="pred-bar" id="pred-bar"></div>
+        </div>
+        <p class="pred-scale-hint">Scale: $0 &nbsp;–&nbsp; $500,000+</p>
+      </div>
+
+      <!-- Feature contribution chart -->
+      <div class="panel">
+        <h2 class="panel-title">Feature Contributions</h2>
+        <p class="panel-hint">Impact of each feature on the current prediction (coefficient × scaled value).</p>
+        <div id="contrib-chart"></div>
+      </div>
+
+      <!-- Model info -->
+      <div class="panel model-info-panel">
+        <h2 class="panel-title">Model Info</h2>
+        <div class="info-grid" id="info-grid"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    MLOps Phase 1 · HTL Wiener Neustadt · Dataset: California Housing (sklearn) · Model: LinearRegression
+  </footer>
+
+  <script src="predict.js"></script>
+</body>
+</html>
